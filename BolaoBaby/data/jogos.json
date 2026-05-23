@@ -1,0 +1,202 @@
+[
+  {
+    "mandante": "Mexico",
+    "visitante": "South Africa",
+    "data": "2026-06-11",
+    "local": "Mexico City Stadium",
+    "imagemMandante": "MEX.jpeg",
+    "imagemVisitante": "RSA.jpeg",
+    "emojiMandante": "🇲🇽",
+    "emojiVisitante": "🇿🇦"
+  },
+  {
+    "mandante": "Korea Republic",
+    "visitante": "Czechia",
+    "data": "2026-06-11",
+    "local": "Estadio Guadalajara",
+    "imagemMandante": "KOR.jpeg",
+    "imagemVisitante": "CZE.jpeg",
+    "emojiMandante": "🇰🇷",
+    "emojiVisitante": "🇨🇿"
+  },
+  {
+    "mandante": "Canada",
+    "visitante": "Bosnia and Herzegovina",
+    "data": "2026-06-12",
+    "local": "Toronto Stadium",
+    "imagemMandante": "CAN.jpeg",
+    "imagemVisitante": "BIH.jpeg",
+    "emojiMandante": "🇨🇦",
+    "emojiVisitante": "🇧🇦"
+  },
+  {
+    "mandante": "USA",
+    "visitante": "Paraguay",
+    "data": "2026-06-12",
+    "local": "Los Angeles Stadium",
+    "imagemMandante": "USA.jpeg",
+    "imagemVisitante": "PAR.jpeg",
+    "emojiMandante": "🇺🇸",
+    "emojiVisitante": "🇵🇾"
+  },
+  {
+    "mandante": "Brazil",
+    "visitante": "Morocco",
+    "data": "2026-06-13",
+    "local": "New York New Jersey Stadium",
+    "imagemMandante": "BRA.jpeg",
+    "imagemVisitante": "MAR.jpeg",
+    "emojiMandante": "🇧🇷",
+    "emojiVisitante": "🇲🇦"
+  },
+  {
+    "mandante": "Haiti",
+    "visitante": "Scotland",
+    "data": "2026-06-13",
+    "local": "Boston Stadium",
+    "imagemMandante": "HAI.jpeg",
+    "imagemVisitante": "SCO.jpeg",
+    "emojiMandante": "🇭🇹",
+    "emojiVisitante": "🏴"
+  },
+  {
+    "mandante": "Australia",
+    "visitante": "Türkiye",
+    "data": "2026-06-13",
+    "local": "BC Place Vancouver",
+    "imagemMandante": "AUS.jpeg",
+    "imagemVisitante": "TUR.jpeg",
+    "emojiMandante": "🇦🇺",
+    "emojiVisitante": "🇹🇷"
+  },
+  {
+    "mandante": "Qatar",
+    "visitante": "Switzerland",
+    "data": "2026-06-13",
+    "local": "San Francisco Bay Area Stadium",
+    "imagemMandante": "QAT.jpeg",
+    "imagemVisitante": "SUI.jpeg",
+    "emojiMandante": "🇶🇦",
+    "emojiVisitante": "🇨🇭"
+  },
+  {
+    "mandante": "Germany",
+    "visitante": "Curaçao",
+    "data": "2026-06-14",
+    "local": "Houston Stadium",
+    "imagemMandante": "GER.jpeg",
+    "imagemVisitante": "CUW.jpeg",
+    "emojiMandante": "🇩🇪",
+    "emojiVisitante": "🇨🇼"
+  },
+  {
+    "mandante": "Côte d'Ivoire",
+    "visitante": "Ecuador",
+    "data": "2026-06-14",
+    "local": "Philadelphia Stadium",
+    "imagemMandante": "CIV.jpeg",
+    "imagemVisitante": "ECU.jpeg",
+    "emojiMandante": "🇨🇮",
+    "emojiVisitante": "🇪🇨"
+  },
+  {
+    "mandante": "Netherlands",
+    "visitante": "Japan",
+    "data": "2026-06-14",
+    "local": "Dallas Stadium",
+    "imagemMandante": "NED.jpeg",
+    "imagemVisitante": "JPN.jpeg",
+    "emojiMandante": "🇳🇱",
+    "emojiVisitante": "🇯🇵"
+  },
+  {
+    "mandante": "Sweden",
+    "visitante": "Tunisia",
+    "data": "2026-06-14",
+    "local": "Estadio Monterrey",
+    "imagemMandante": "SWE.jpeg",
+    "imagemVisitante": "TUN.jpeg",
+    "emojiMandante": "🇸🇪",
+    "emojiVisitante": "🇹🇳"
+  },
+  {
+    "mandante": "Belgium",
+    "visitante": "Egypt",
+    "data": "2026-06-15",
+    "local": "Miami Stadium",
+    "imagemMandante": "BEL.jpeg",
+    "imagemVisitante": "EGY.jpeg",
+    "emojiMandante": "🇧🇪",
+    "emojiVisitante": "🇪🇬"
+  },
+  {
+    "mandante": "IR Iran",
+    "visitante": "New Zealand",
+    "data": "2026-06-15",
+    "local": "Seattle Stadium",
+    "imagemMandante": "IRN.jpeg",
+    "imagemVisitante": "NZL.jpeg",
+    "emojiMandante": "🇮🇷",
+    "emojiVisitante": "🇳🇿"
+  },
+  {
+    "mandante": "Spain",
+    "visitante": "Cabo Verde",
+    "data": "2026-06-15",
+    "local": "Kansas City Stadium",
+    "imagemMandante": "ESP.jpeg",
+    "imagemVisitante": "CPV.jpeg",
+    "emojiMandante": "🇪🇸",
+    "emojiVisitante": "🇨🇻"
+  },
+  {
+    "mandante": "Saudi Arabia",
+    "visitante": "Uruguay",
+    "data": "2026-06-15",
+    "local": "Atlanta Stadium",
+    "imagemMandante": "KSA.jpeg",
+    "imagemVisitante": "URU.jpeg",
+    "emojiMandante": "🇸🇦",
+    "emojiVisitante": "🇺🇾"
+  },
+  {
+    "mandante": "France",
+    "visitante": "Senegal",
+    "data": "2026-06-16",
+    "local": "Chicago Stadium",
+    "imagemMandante": "FRA.jpeg",
+    "imagemVisitante": "SEN.jpeg",
+    "emojiMandante": "🇫🇷",
+    "emojiVisitante": "🇸🇳"
+  },
+  {
+    "mandante": "Iraq",
+    "visitante": "Norway",
+    "data": "2026-06-16",
+    "local": "Toronto Stadium",
+    "imagemMandante": "IRQ.jpeg",
+    "imagemVisitante": "NOR.jpeg",
+    "emojiMandante": "🇮🇶",
+    "emojiVisitante": "🇳🇴"
+  },
+  {
+    "mandante": "Argentina",
+    "visitante": "Algeria",
+    "data": "2026-06-16",
+    "local": "Miami Stadium",
+    "imagemMandante": "ARG.jpeg",
+    "imagemVisitante": "ALG.jpeg",
+    "emojiMandante": "🇦🇷",
+    "emojiVisitante": "🇩🇿"
+  },
+  {
+    "mandante": "Austria",
+    "visitante": "Jordan",
+    "data": "2026-06-16",
+    "local": "Dallas Stadium",
+    "imagemMandante": "AUT.jpeg",
+    "imagemVisitante": "JOR.jpeg",
+    "emojiMandante": "🇦🇹",
+    "emojiVisitante": "🇯🇴"
+  }
+]

@@ -1,0 +1,574 @@
+<html>
+    <head>
+        <style>
+            html,
+            body {
+                margin: 0;
+                min-height: 100vh;
+                padding: 0 1cm;
+                box-sizing: border-box;
+                background: url("assets/fundo.gif") center center / cover no-repeat fixed;
+            }
+
+            body {
+                display: flex;
+                align-items: flex-start;
+            }
+
+            #matchContainer {
+                position: relative;
+                flex: 1;
+                min-height: 100vh;
+                overflow: hidden;
+            }
+
+            #matchList {
+                width: 8vw;
+                max-width: 120px;
+                min-width: 90px;
+                margin-left: 0.5rem;
+                padding: 0.8rem;
+                background: rgba(0, 0, 0, 0.6);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                border-radius: 20px;
+                color: #ffffff;
+                font-family: 'Courier New', Courier, monospace;
+                font-size: 0.92rem;
+                line-height: 1.5rem;
+                box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+                display: flex;
+                flex-direction: column;
+                gap: 0.25rem;
+                z-index: 50;
+            }
+
+            .matchListLine {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 0.2rem;
+                color: #ffffff;
+                user-select: none;
+                cursor: pointer;
+                padding: 0.15rem 0.2rem;
+                border-radius: 0.65rem;
+                transition: background 0.2s ease, transform 0.15s ease;
+            }
+
+            .matchListLine:hover {
+                background: rgba(255, 255, 255, 0.08);
+                transform: translateX(2px);
+            }
+
+            .matchListLine.active {
+                background: rgba(0, 255, 255, 0.16);
+                color: #0ff;
+            }
+
+            .matchScore {
+                font-weight: 700;
+                color: #0ff;
+                min-width: 4ch;
+                text-align: center;
+            }
+
+            #matchContainer::-webkit-scrollbar,
+            #matchList::-webkit-scrollbar {
+                width: 0.4rem;
+            }
+
+            #mainMatch,
+            .mainMatchClone {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                min-height: 100vh;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 0.3cm;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            #mainMatch > .teamSide,
+            .mainMatchClone > .teamSide {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex: 1 1 0;
+                width: auto;
+                max-width: 50%;
+                padding: 0.3cm;
+                min-width: 0;
+            }
+
+            #matchSign,
+            .matchSign {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex: 0 0 10vw;
+                width: 10vw;
+                height: 10vw;
+                min-width: 10vw;
+                min-height: 10vw;
+                color: #ffffff;
+                font-size: 4rem;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.2rem;
+                background: rgba(0,0,0,0.45);
+                border-radius: 24px;
+                box-shadow: 0 0 30px rgba(0,0,0,0.25);
+            }
+
+            .slideOutRight {
+                animation: slideOutRight 3s ease forwards;
+            }
+
+            .slideInLeft {
+                animation: slideInLeft 3s ease forwards;
+            }
+
+            @keyframes slideOutRight {
+                0% { transform: translateX(0); opacity: 1; }
+                100% { transform: translateX(120%); opacity: 0; }
+            }
+
+            @keyframes slideInLeft {
+                0% { transform: translateX(-120%); opacity: 1; }
+                100% { transform: translateX(0); opacity: 1; }
+            }
+
+            .teamInner {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: fit-content;
+                padding: 2cm;
+                border-radius: 24px;
+                background: linear-gradient(120deg, #ff00ff, #00ffff, #ffff00, #ff0000, #00ff00);
+                background-size: 300% 300%;
+                animation: gradientBorder 1.5s linear infinite normal;
+                box-sizing: border-box;
+            }
+
+            #mainMatch img {
+                width: min(calc(40vw - 2rem), 50vh);
+                height: min(calc(40vw - 2rem), 50vh);
+                aspect-ratio: 1 / 1;
+                display: block;
+                border-radius: 16px;
+                background: #000000;
+                padding: 8px;
+                object-fit: cover;
+                touch-action: manipulation;
+            }
+
+            .touchShake {
+                animation: touchShake 1s ease-in-out;
+            }
+
+            .golAnimation {
+                position: fixed;
+                pointer-events: none;
+                animation: golPop 1.2s ease-out forwards;
+            }
+
+            @keyframes golPop {
+                0% {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(0.05);
+                }
+                50% {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(15);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translate(-50%, 0) scale(1);
+                }
+            }
+
+            @keyframes touchShake {
+                0% { transform: translate(0, 0) rotate(0deg); }
+                10% { transform: translate(-22px, -6px) rotate(-18deg); }
+                20% { transform: translate(22px, 6px) rotate(18deg); }
+                30% { transform: translate(-18px, -8px) rotate(-14deg); }
+                40% { transform: translate(18px, 8px) rotate(14deg); }
+                50% { transform: translate(-12px, -4px) rotate(-10deg); }
+                60% { transform: translate(12px, 4px) rotate(10deg); }
+                70% { transform: translate(-8px, -3px) rotate(-6deg); }
+                80% { transform: translate(8px, 3px) rotate(6deg); }
+                90% { transform: translate(-4px, 0) rotate(-3deg); }
+                100% { transform: translate(0, 0) rotate(0deg); }
+            }
+
+            @keyframes gradientBorder {
+                0% { background-position: 0% 50%; }
+                50% { background-position: 100% 50%; }
+                100% { background-position: 0% 50%; }
+            }
+
+            .clickCounter {
+                font-size: 5.5rem;
+                font-weight: 900;
+                color: #ffffff;
+                text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 0, 255, 0.6);
+                margin-top: -2.5rem;
+                min-height: 5rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10;
+            }
+
+            #bgToggle {
+                position: fixed;
+                top: 1rem;
+                right: 1rem;
+                z-index: 200;
+                border: 1px solid rgba(255,255,255,0.75);
+                background: rgba(0,0,0,0.5);
+                color: #fff;
+                padding: 0.5rem 0.8rem;
+                border-radius: 999px;
+                cursor: pointer;
+                font-size: 0.95rem;
+                user-select: none;
+                transition: background 0.2s ease, transform 0.15s ease;
+            }
+
+            #bgToggle:hover {
+                background: rgba(0,0,0,0.75);
+                transform: scale(1.02);
+            }
+
+            .confetti {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                pointer-events: none;
+                z-index: 100;
+                animation: confettiFade 2.5s ease-out forwards;
+            }
+
+            #countdownDisplay {
+                position: fixed;
+                top: 1rem;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 150;
+                padding: 0.5rem 1rem;
+                background: rgba(0, 0, 0, 0.65);
+                color: #0ff;
+                border: 1px solid rgba(0, 255, 255, 0.35);
+                border-radius: 1rem;
+                font-family: 'Courier New', Courier, monospace;
+                font-size: 3rem;
+                letter-spacing: 0.2rem;
+                text-shadow: 0 0 12px rgba(0, 255, 255, 0.8);
+                box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+                min-width: 8rem;
+                text-align: center;
+            }
+
+            @keyframes confettiFade {
+                0% {
+                    opacity: 1;
+                }
+                100% {
+                    opacity: 0.3;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <audio id="bgSound" src="assets/som.mp3" loop preload="auto"></audio>
+        <button id="bgToggle" type="button">Sound: On</button>
+        <div id="countdownDisplay">6</div>
+        <div id="matchContainer">
+            <div id="mainMatch">
+                <div id="teamA" class="teamSide">
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div class="teamInner">
+                            <img src="mascotes/Brasil.jpeg">
+                        </div>
+                        <div class="clickCounter" id="counterA">0</div>
+                    </div>
+                </div>
+                <div id="matchSign">X</div>
+                <div id="teamB" class="teamSide">
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div class="teamInner">
+                            <img src="mascotes/Argentina.jpeg">
+                        </div>
+                        <div class="clickCounter" id="counterB">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <aside id="matchList"></aside>
+        <script>
+            const bgSound = document.getElementById('bgSound');
+            const matchList = document.getElementById('matchList');
+            const bgToggle = document.getElementById('bgToggle');
+            const matchContainer = document.getElementById('matchContainer');
+            const mainMatch = document.getElementById('mainMatch');
+            const countdownDisplay = document.getElementById('countdownDisplay');
+            const goalSounds = [
+                'assets/gols/gol1.mp3',
+                'assets/gols/gol2.mp3',
+                'assets/gols/gol3.mp3',
+                'assets/gols/gol4.mp3',
+                'assets/gols/gol5.mp3',
+                'assets/gols/gol6.mp3'
+            ];
+            let matches = [];
+            let currentMatchIndex = 0;
+            let isTransitioning = false;
+            const matchCounts = new WeakMap();
+
+            function getXCenter() {
+                const sign = document.querySelector('#matchSign, .matchSign');
+                const rect = sign.getBoundingClientRect();
+                return rect.left + rect.width / 2;
+            }
+
+            function getXMiddle() {
+                const sign = document.querySelector('#matchSign, .matchSign');
+                const rect = sign.getBoundingClientRect();
+                return rect.top + rect.height / 2;
+            }
+
+            function loadMatchIntoElement(el, matchData) {
+                const imgs = el.querySelectorAll('img');
+                if (matchData.imagemMandante) imgs[0].src = `mascotes/${matchData.imagemMandante}`;
+                if (matchData.imagemVisitante) imgs[1].src = `mascotes/${matchData.imagemVisitante}`;
+                const counters = el.querySelectorAll('.clickCounter');
+                counters.forEach((counter) => { counter.textContent = '0'; });
+                matchCounts.set(el, { teamA: 0, teamB: 0 });
+            }
+
+            function playRandomGoalSound() {
+                const soundSrc = goalSounds[Math.floor(Math.random() * goalSounds.length)];
+                const audio = new Audio(soundSrc);
+                audio.volume = 0.85;
+                audio.play().catch(() => {});
+            }
+
+            function showConfetti() {
+                const confetti = document.createElement('img');
+                confetti.src = 'assets/confete.gif';
+                confetti.classList.add('confetti');
+                confetti.style.width = '100vw';
+                confetti.style.height = '100vh';
+                confetti.style.objectFit = 'cover';
+                document.body.appendChild(confetti);
+                setTimeout(() => { confetti.remove(); }, 2000);
+            }
+
+            function showGoalGif(img) {
+                const golImg = document.createElement('img');
+                golImg.src = 'assets/gol.gif';
+                golImg.classList.add('golAnimation');
+                const rect = img.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const bottomY = rect.bottom + 30;
+                golImg.style.left = `${getXCenter()}px`;
+                golImg.style.top = `${getXMiddle()}px`;
+                golImg.style.width = '80px';
+                golImg.style.height = '80px';
+                document.body.appendChild(golImg);
+                setTimeout(() => {
+                    golImg.style.transition = 'none';
+                    golImg.style.left = `${centerX}px`;
+                    golImg.style.top = `${bottomY}px`;
+                }, 10);
+                setTimeout(() => { golImg.remove(); }, 1200);
+            }
+
+            function handleMatchClick(e, matchEl) {
+                const img = e.currentTarget;
+                if (bgSound && bgSound.paused) {
+                    bgSound.play().catch(() => {});
+                }
+                img.classList.add('touchShake');
+                const teamSides = Array.from(matchEl.querySelectorAll('.teamSide'));
+                const teamSide = img.closest('.teamSide');
+                const sideIndex = teamSides.indexOf(teamSide);
+                const counterField = teamSide.querySelector('.clickCounter');
+                const counts = matchCounts.get(matchEl) || { teamA: 0, teamB: 0 };
+                const teamId = sideIndex === 0 ? 'teamA' : 'teamB';
+                counts[teamId] += 1;
+                counterField.textContent = counts[teamId];
+                matchCounts.set(matchEl, counts);
+                playRandomGoalSound();
+                showConfetti();
+                showGoalGif(img);
+            }
+
+            function setupMatchInteractions(matchEl) {
+                matchEl.querySelectorAll('img').forEach((img) => {
+                    img.addEventListener('pointerup', (e) => handleMatchClick(e, matchEl));
+                    img.addEventListener('animationend', () => {
+                        img.classList.remove('touchShake');
+                    });
+                });
+            }
+
+            function createMatchList() {
+                matchList.innerHTML = '';
+                matches.forEach((match, index) => {
+                    const line = document.createElement('div');
+                    line.className = 'matchListLine';
+                    line.dataset.matchIndex = index;
+                    line.innerHTML = `
+                        <span class="emoji">${match.emojiMandante || ''}</span>
+                        <span class="matchScore">* x *</span>
+                        <span class="emoji">${match.emojiVisitante || ''}</span>
+                    `;
+                    line.addEventListener('click', () => loadMatchByIndex(index));
+                    matchList.appendChild(line);
+                });
+                updateActiveListLine(currentMatchIndex);
+            }
+
+            function updateActiveListLine(index) {
+                matchList.querySelectorAll('.matchListLine').forEach((line) => {
+                    line.classList.toggle('active', Number(line.dataset.matchIndex) === index);
+                });
+            }
+
+            function loadMatchByIndex(targetIndex) {
+                if (!matches.length || targetIndex === currentMatchIndex || targetIndex < 0 || targetIndex >= matches.length || isTransitioning) return;
+                clearInterval(countdownInterval);
+                isTransitioning = true;
+                const oldMatch = document.getElementById('mainMatch');
+                const nextMatch = matches[targetIndex];
+                const newMatch = oldMatch.cloneNode(true);
+                newMatch.removeAttribute('id');
+                newMatch.classList.add('mainMatchClone', 'slideInLeft');
+                newMatch.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+                const signEl = Array.from(newMatch.querySelectorAll('div')).find((div) => div.textContent.trim() === 'X');
+                if (signEl) {
+                    signEl.classList.add('matchSign');
+                }
+                setupMatchInteractions(newMatch);
+                loadMatchIntoElement(newMatch, nextMatch);
+                matchContainer.appendChild(newMatch);
+                oldMatch.classList.add('slideOutRight');
+                currentMatchIndex = targetIndex;
+                updateActiveListLine(currentMatchIndex);
+                setTimeout(() => {
+                    oldMatch.remove();
+                    newMatch.classList.remove('slideInLeft');
+                    newMatch.id = 'mainMatch';
+                    isTransitioning = false;
+                    startCountdown();
+                }, 3000);
+            }
+
+            function updateMatchListLine(index, teamACount, teamBCount) {
+                const line = matchList.querySelector(`.matchListLine[data-match-index="${index}"]`);
+                if (!line) return;
+                const score = line.querySelector('.matchScore');
+                if (score) score.textContent = `${teamACount} x ${teamBCount}`;
+            }
+
+            function recordMatchScore(matchEl, index) {
+                const counts = matchCounts.get(matchEl) || { teamA: 0, teamB: 0 };
+                updateMatchListLine(index, counts.teamA, counts.teamB);
+            }
+
+            function advanceMatch() {
+                if (!matches.length || isTransitioning) return;
+                isTransitioning = true;
+                const oldMatch = document.getElementById('mainMatch');
+                recordMatchScore(oldMatch, currentMatchIndex);
+                if (currentMatchIndex >= matches.length - 1) {
+                    isTransitioning = false;
+                    return;
+                }
+                const nextIndex = currentMatchIndex + 1;
+                const nextMatch = matches[nextIndex];
+                const newMatch = oldMatch.cloneNode(true);
+                newMatch.removeAttribute('id');
+                newMatch.classList.add('mainMatchClone', 'slideInLeft');
+                newMatch.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+                const signEl = Array.from(newMatch.querySelectorAll('div')).find((div) => div.textContent.trim() === 'X');
+                if (signEl) {
+                    signEl.classList.add('matchSign');
+                }
+                setupMatchInteractions(newMatch);
+                loadMatchIntoElement(newMatch, nextMatch);
+                matchContainer.appendChild(newMatch);
+                oldMatch.classList.add('slideOutRight');
+                currentMatchIndex = nextIndex;
+                updateActiveListLine(currentMatchIndex);
+                setTimeout(() => {
+                    oldMatch.remove();
+                    newMatch.classList.remove('slideInLeft');
+                    newMatch.id = 'mainMatch';
+                    isTransitioning = false;
+                    if (currentMatchIndex < matches.length - 1) {
+                        startCountdown();
+                    }
+                }, 3000);
+            }
+
+            fetch('data/jogos.json')
+                .then((response) => response.ok ? response.json() : Promise.reject(response.statusText))
+                .then((data) => {
+                    if (Array.isArray(data) && data.length > 0) {
+                        matches = data;
+                        createMatchList();
+                        loadMatchIntoElement(mainMatch, matches[0]);
+                        setupMatchInteractions(mainMatch);
+                        startCountdown();
+                    }
+                })
+                .catch(() => {});
+
+            bgToggle.addEventListener('click', () => {
+                if (bgSound.paused) {
+                    bgSound.play().catch(() => {});
+                    bgToggle.textContent = 'Sound: On';
+                } else {
+                    bgSound.pause();
+                    bgToggle.textContent = 'Sound: Off';
+                }
+            });
+
+            if (bgSound.paused) {
+                bgToggle.textContent = 'Sound: Off';
+            } else {
+                bgToggle.textContent = 'Sound: On';
+            }
+
+            let countdownValue = 6;
+            let countdownInterval = null;
+
+            function startCountdown() {
+                clearInterval(countdownInterval);
+                countdownValue = 6;
+                countdownDisplay.textContent = countdownValue;
+                countdownInterval = setInterval(() => {
+                    countdownValue -= 1;
+                    countdownDisplay.textContent = countdownValue >= 0 ? countdownValue : '0';
+                    if (countdownValue < 0) {
+                        clearInterval(countdownInterval);
+                        const whistle = new Audio('assets/apito.mp3');
+                        whistle.volume = 0.9;
+                        whistle.play().catch(() => {});
+                        advanceMatch();
+                    }
+                }, 1000);
+            }
+        </script>
+    </body>
+</html>
